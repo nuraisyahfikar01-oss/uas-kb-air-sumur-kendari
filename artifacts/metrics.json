@@ -1,0 +1,42 @@
+{
+  "LightGBM": {
+    "cv_accuracy": 0.6641,
+    "cv_precision": 0.6012,
+    "cv_recall": 0.4149,
+    "cv_f1": 0.4889,
+    "test_accuracy": 0.6646,
+    "test_precision": 0.6154,
+    "test_recall": 0.375,
+    "test_f1": 0.466,
+    "confusion_matrix": [
+      [
+        340,
+        60
+      ],
+      [
+        160,
+        96
+      ]
+    ]
+  },
+  "Ridge Classifier": {
+    "cv_accuracy": 0.6099,
+    "cv_precision": 0.0,
+    "cv_recall": 0.0,
+    "cv_f1": 0.0,
+    "test_accuracy": 0.6098,
+    "test_precision": 0.0,
+    "test_recall": 0.0,
+    "test_f1": 0.0,
+    "confusion_matrix": [
+      [
+        400,
+        0
+      ],
+      [
+        256,
+        0
+      ]
+    ]
+  }
+}
