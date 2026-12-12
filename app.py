@@ -53,12 +53,20 @@ def load_artifacts():
     return lgbm, ridge, metrics
 
 
-st.title("Klasifikasi Kelayakan Air Sumur Permukiman Kendari & Rekomendasi Pengolahan")
+st.markdown(
+    """
+    <div style="background-color:#E0F2FE; border-left:6px solid #0369A1; padding:14px 18px; border-radius:8px; margin-bottom:8px;">
+        <div style="font-size:28px; font-weight:800; color:#0F172A; line-height:1.25;">
+            Klasifikasi Kelayakan Air Sumur Permukiman Kendari &amp; Rekomendasi Pengolahan
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 st.caption(
     "Integrasi LightGBM, Ridge Classifier, dan Forward Chaining + Certainty Factor (FC–CF). "
     "Data sumur Wowawanggu merupakan data sekunder rujukan (Izzah, 2018)."
 )
-st.info("Sistem pendukung keputusan skrining kelayakan air sumur & rekomendasi pengolahan sederhana untuk permukiman Kendari.")
 
 try:
     lgbm_model, ridge_model, metrics_data = load_artifacts()
