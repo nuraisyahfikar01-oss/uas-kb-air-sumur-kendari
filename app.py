@@ -58,6 +58,7 @@ st.caption(
     "Integrasi LightGBM, Ridge Classifier, dan Forward Chaining + Certainty Factor (FC–CF). "
     "Data sumur Wowawanggu merupakan data sekunder rujukan (Izzah, 2018)."
 )
+st.info("Sistem pendukung keputusan skrining kelayakan air sumur & rekomendasi pengolahan sederhana untuk permukiman Kendari.")
 
 try:
     lgbm_model, ridge_model, metrics_data = load_artifacts()
