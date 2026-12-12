@@ -129,8 +129,15 @@ with c3:
     active_pred = pred_lgbm if model_utama == "LightGBM" else pred_ridge
 
     m1, m2 = st.columns(2)
-    m1.metric("Prediksi LightGBM", "Layak (1)" if pred_lgbm == 1 else "Tidak Layak (0)")
-    m2.metric("Prediksi Ridge Classifier", "Layak (1)" if pred_ridge == 1 else "Tidak Layak (0)")
+    with m1:
+        with st.container(border=True):
+            st.caption("Prediksi LightGBM")
+            st.markdown(f"**{'Layak (1)' if pred_lgbm == 1 else 'Tidak Layak (0)'}**")
+
+    with m2:
+        with st.container(border=True):
+            st.caption("Prediksi Ridge Classifier")
+            st.markdown(f"**{'Layak (1)' if pred_ridge == 1 else 'Tidak Layak (0)'}**")
 
     facts = {
         "ml_potable": active_pred,
