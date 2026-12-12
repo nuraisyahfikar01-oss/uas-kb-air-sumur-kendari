@@ -97,10 +97,7 @@ with c1:
     hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, float(preset.get("Hardness", 150.0)), step=1.0)
     solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, float(preset.get("Solids", 500.0)), step=10.0)
     chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, float(preset.get("Chloramines", 7.0)), step=0.1)
-    m1, m2 = st.columns(2)
-    m1.metric("Prediksi LightGBM", "Layak" if pred_lgbm == 1 else "Tidak Layak")
-    m2.metric("Prediksi Ridge Classifier", "Layak" if pred_ridge == 1 else "Tidak Layak")
-
+    
 with c2:
     sulfate = st.number_input("Sulfate (mg/L)", 0.0, 600.0, float(preset.get("Sulfate", 250.0)), step=1.0)
     conductivity = st.number_input("Conductivity (µS/cm)", 0.0, 1000.0, float(preset.get("Conductivity", 400.0)), step=5.0)
@@ -130,6 +127,10 @@ with c3:
     pred_lgbm = int(lgbm_model.predict(ml_df)[0])
     pred_ridge = int(ridge_model.predict(ml_df)[0])
     active_pred = pred_lgbm if model_utama == "LightGBM" else pred_ridge
+
+    m1, m2 = st.columns(2)
+    m1.metric("Prediksi LightGBM", "Layak" if pred_lgbm == 1 else "Tidak Layak")
+    m2.metric("Prediksi Ridge Classifier", "Layak" if pred_ridge == 1 else "Tidak Layak")
 
     facts = {
         "ml_potable": active_pred,
