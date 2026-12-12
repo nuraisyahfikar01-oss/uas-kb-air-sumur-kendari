@@ -78,6 +78,7 @@ tab1, tab2, tab3 = st.tabs(["Simulasi & Rekomendasi", "Evaluasi Model ML", "Etik
 
 with tab1:
     st.sidebar.header("Preset & Pengaturan CF")
+    st.sidebar.caption("Atur skenario sumur atau sesuaikan bobot CF aturan R1–R8.")
     preset_choice = st.sidebar.selectbox("Pilih Skenario / Sumur Kendari", list(KENDARI_PRESETS.keys()))
     preset = KENDARI_PRESETS[preset_choice] or {}
 
@@ -90,25 +91,26 @@ with tab1:
             value=float(r.cf_rule),
             step=0.01,
         )
-
+with st.container(border=True):
+    st.markdown("**Input Parameter Kualitas Air Sumur**")
     c1, c2, c3 = st.columns(3)
-    with c1:
-        ph = st.number_input("pH", 0.0, 14.0, float(preset.get("ph", 7.0)), step=0.1)
-        hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, float(preset.get("Hardness", 150.0)), step=1.0)
-        solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, float(preset.get("Solids", 500.0)), step=10.0)
-        chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, float(preset.get("Chloramines", 7.0)), step=0.1)
+with c1:
+    ph = st.number_input("pH", 0.0, 14.0, float(preset.get("ph", 7.0)), step=0.1)
+    hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, float(preset.get("Hardness", 150.0)), step=1.0)
+    solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, float(preset.get("Solids", 500.0)), step=10.0)
+    chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, float(preset.get("Chloramines", 7.0)), step=0.1)
 
-    with c2:
-        sulfate = st.number_input("Sulfate (mg/L)", 0.0, 600.0, float(preset.get("Sulfate", 250.0)), step=1.0)
-        conductivity = st.number_input("Conductivity (µS/cm)", 0.0, 1000.0, float(preset.get("Conductivity", 400.0)), step=5.0)
-        organic_carbon = st.number_input("Organic Carbon (ppm)", 0.0, 40.0, float(preset.get("Organic_carbon", 14.0)), step=0.5)
-        trihalomethanes = st.number_input("Trihalomethanes (µg/L)", 0.0, 150.0, float(preset.get("Trihalomethanes", 60.0)), step=1.0)
+with c2:
+    sulfate = st.number_input("Sulfate (mg/L)", 0.0, 600.0, float(preset.get("Sulfate", 250.0)), step=1.0)
+    conductivity = st.number_input("Conductivity (µS/cm)", 0.0, 1000.0, float(preset.get("Conductivity", 400.0)), step=5.0)
+    organic_carbon = st.number_input("Organic Carbon (ppm)", 0.0, 40.0, float(preset.get("Organic_carbon", 14.0)), step=0.5)
+    trihalomethanes = st.number_input("Trihalomethanes (µg/L)", 0.0, 150.0, float(preset.get("Trihalomethanes", 60.0)), step=1.0)
 
-    with c3:
-        turbidity = st.number_input("Turbidity (NTU)", 0.0, 20.0, float(preset.get("Turbidity", 3.5)), step=0.1)
-        fe_mg_l = st.number_input("Besi / Fe (mg/L) [Kendari]", 0.0, 10.0, float(preset.get("fe_mg_l", 0.3)), step=0.05)
-        coliform_mpn = st.number_input("Total Coliform (/100 mL) [Kendari]", 0.0, 500.0, float(preset.get("coliform_mpn", 0.0)), step=1.0)
-        ecoli_mpn = st.number_input("E. coli (/100 mL) [Kendari]", 0.0, 100.0, float(preset.get("ecoli_mpn", 0.0)), step=0.1)
+with c3:
+    turbidity = st.number_input("Turbidity (NTU)", 0.0, 20.0, float(preset.get("Turbidity", 3.5)), step=0.1)
+    fe_mg_l = st.number_input("Besi / Fe (mg/L) [Kendari]", 0.0, 10.0, float(preset.get("fe_mg_l", 0.3)), step=0.05)
+    coliform_mpn = st.number_input("Total Coliform (/100 mL) [Kendari]", 0.0, 500.0, float(preset.get("coliform_mpn", 0.0)), step=1.0)
+    ecoli_mpn = st.number_input("E. coli (/100 mL) [Kendari]", 0.0, 100.0, float(preset.get("ecoli_mpn", 0.0)), step=0.1)
 
     model_utama = st.radio("Model ML yang dihubungkan ke FC–CF", ["LightGBM", "Ridge Classifier"], horizontal=True)
 
