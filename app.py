@@ -78,7 +78,6 @@ tab1, tab2, tab3 = st.tabs(["Simulasi & Rekomendasi", "Evaluasi Model ML", "Etik
 
 with tab1:
     st.sidebar.header("Preset & Pengaturan CF")
-    st.sidebar.caption("Atur skenario sumur atau sesuaikan bobot CF aturan R1–R8.")
     preset_choice = st.sidebar.selectbox("Pilih Skenario / Sumur Kendari", list(KENDARI_PRESETS.keys()))
     preset = KENDARI_PRESETS[preset_choice] or {}
 
@@ -91,8 +90,7 @@ with tab1:
             value=float(r.cf_rule),
             step=0.01,
         )
-with st.container(border=True):
-    st.markdown("**Input Parameter Kualitas Air Sumur**")
+        
     c1, c2, c3 = st.columns(3)
 with c1:
     ph = st.number_input("pH", 0.0, 14.0, float(preset.get("ph", 7.0)), step=0.1)
