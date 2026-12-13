@@ -21,7 +21,7 @@ from sklearn.preprocessing import StandardScaler
 def main():
     os.makedirs("artifacts", exist_ok=True)
 
-    df = pd.read_csv("data/water_potability.csv")
+    df = pd.read_csv("Data/water_potability.csv")
     feature_cols = [c for c in df.columns if c != "Potability"]
     X = df[feature_cols]
     y = df["Potability"]
