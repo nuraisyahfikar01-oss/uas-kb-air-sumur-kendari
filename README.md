@@ -2,7 +2,7 @@ Klasifikasi Kelayakan Air Sumur Permukiman Kendari dan Rekomendasi Pengolahan Se
 
 Proyek UAS Kecerdasan Buatan (EEA63032), Universitas Halu Oleo. Penulis: Nur Aisyah (NIM E1E125061) · nuraisyahfikar01@gmail.com Dosen: Rizal Adi Saputra, S.T., M.Kom.
 
-Demo aplikasi: https://air-sumur-kendari-kb.streamlit.app
+Demo aplikasi: [https://air-sumur-kendari-kb.streamlit.app](https://air-sumur-kendari-kb.streamlit.app/)
 Repositori: https://github.com/nuraisyahfikar01-oss/uas-kb-air-sumur-kendari
 Ringkasan
 
@@ -29,6 +29,8 @@ bash
 pip install -r requirements.txt
 python train_model.py          # membuat folder artifacts/
 python -m streamlit run app.py # membuka aplikasi di browser
+
+Versi library yang dipakai saat pelatihan dan pengujian: Python 3.14, scikit-learn==1.10.0, lightgbm==4.7.0, numpy==2.4.4, pandas==3.1.2, joblib==1.6.0, streamlit==1.68.0. Berkas model .joblib dibuat dengan versi ini, sehingga model sebaiknya dilatih ulang (python train_model.py) bila versi scikit-learn berbeda.
 
 train_model.py membaca Data/water_potability.csv. Pastikan berkas itu ada dan penulisan nama foldernya sama persis (di Linux huruf besar dan kecil dibedakan).
 
@@ -101,9 +103,12 @@ Ridge Classifier belum berfungsi dan kinerja LightGBM tergolong sedang.
 Nilai CF belum divalidasi pakar, dan mesin aturan belum mengeluarkan label akhir layak atau tidak layak secara eksplisit.
 Permenkes 492/2010 telah diganti oleh Permenkes 2/2023, sehingga ambang pada aturan perlu diperbarui.
 Pernyataan Penggunaan AI
-Alat yang dipakai: Claude (Anthropic), Gemini dan ChatGPT untuk mendapatkan serta memperbaiki kode yang salah.
-Bagian yang dibantu:
+
+Lengkapi bagian ini sesuai yang benar-benar Anda lakukan. Panduan mewajibkan tiga hal: alat, bagian yang dibantu, dan cara memeriksa hasilnya.
+
+Alat yang dipakai: Claude (Anthropic), Gemini dan ChatGPT
+Bagian yang dibantu: Penelusuran dan pencarian jurnal rujukan, pembuatan diagram arsitektur, pembuatan dan perbaikan kode.
 Cara memeriksa hasil:
-Menjalankan sendiri train_model.py dan mencocokkan angka paper dengan artifacts/metrics.json.
+Menjalankan aplikasi pada lima sumur Kendari dan mencocokkan prediksi serta aturan yang menyala.
 Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
 Membaca dan memahami kode fc_cf_engine.py dan train_model.py sehingga dapat menjelaskan serta mengubahnya.
