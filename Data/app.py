@@ -9,41 +9,6 @@ st.set_page_config(
     layout="wide",
 )
 
-KENDARI_PRESETS = {
-    "Input Manual": None,
-    "Sumur 1 (Wowawanggu)": {
-        "ph": 7.0, "Hardness": 93.81, "Solids": 8.39, "Chloramines": 7.13,
-        "Sulfate": 333.07, "Conductivity": 421.88, "Organic_carbon": 14.22,
-        "Trihalomethanes": 66.62, "Turbidity": 3.2, "fe_mg_l": 1.306,
-        "coliform_mpn": 55.33, "ecoli_mpn": 0.79,
-    },
-    "Sumur 2 (Wowawanggu)": {
-        "ph": 7.0, "Hardness": 159.48, "Solids": 8.52, "Chloramines": 7.13,
-        "Sulfate": 333.07, "Conductivity": 421.88, "Organic_carbon": 14.22,
-        "Trihalomethanes": 66.62, "Turbidity": 3.7, "fe_mg_l": 1.746,
-        "coliform_mpn": 65.35, "ecoli_mpn": 1.37,
-    },
-    "Sumur 3 (Wowawanggu)": {
-        "ph": 7.0, "Hardness": 113.42, "Solids": 8.49, "Chloramines": 7.13,
-        "Sulfate": 333.07, "Conductivity": 421.88, "Organic_carbon": 14.22,
-        "Trihalomethanes": 66.62, "Turbidity": 3.4, "fe_mg_l": 1.371,
-        "coliform_mpn": 49.69, "ecoli_mpn": 1.09,
-    },
-    "Sumur 4 (Wowawanggu)": {
-        "ph": 6.0, "Hardness": 90.36, "Solids": 8.48, "Chloramines": 7.13,
-        "Sulfate": 333.07, "Conductivity": 421.88, "Organic_carbon": 14.22,
-        "Trihalomethanes": 66.62, "Turbidity": 3.3, "fe_mg_l": 1.482,
-        "coliform_mpn": 42.33, "ecoli_mpn": 0.98,
-    },
-    "Sumur 5 (Wowawanggu)": {
-        "ph": 7.0, "Hardness": 146.51, "Solids": 8.52, "Chloramines": 7.13,
-        "Sulfate": 333.07, "Conductivity": 421.88, "Organic_carbon": 14.22,
-        "Trihalomethanes": 66.62, "Turbidity": 3.9, "fe_mg_l": 1.816,
-        "coliform_mpn": 96.42, "ecoli_mpn": 1.28,
-    },
-}
-
-
 @st.cache_resource
 def load_artifacts():
     lgbm = joblib.load("artifacts/lgbm_model.joblib")
@@ -56,7 +21,7 @@ def load_artifacts():
 st.title("Klasifikasi Kelayakan Air Sumur Permukiman Kendari & Rekomendasi Pengolahan")
 st.caption(
     "Integrasi LightGBM, Ridge Classifier, dan Forward Chaining + Certainty Factor (FC–CF). "
-    "Data sumur Wowawanggu merupakan data sekunder rujukan (Izzah, 2018)."
+    "Masukkan parameter air sumur Anda. Hasil bersifat skrining awal dan tidak menggantikan uji laboratorium."
 )
 
 try:
@@ -68,9 +33,8 @@ except FileNotFoundError:
 tab1, tab2, tab3 = st.tabs(["Simulasi & Rekomendasi", "Evaluasi Model ML", "Etika & Data"])
 
 with tab1:
-    st.sidebar.header("Preset & Pengaturan CF")
-    preset_choice = st.sidebar.selectbox("Pilih Skenario / Sumur Kendari", list(KENDARI_PRESETS.keys()))
-    preset = KENDARI_PRESETS[preset_choice] or {}
+    st.sidebar.header("Pengaturan CF")
+    preset = {}
 
     cf_overrides = {}
     for r in default_rules():
@@ -87,6 +51,7 @@ with tab1:
         ph = st.number_input("pH", 0.0, 14.0, float(preset.get("ph", 7.0)), step=0.1)
         hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, float(preset.get("Hardness", 150.0)), step=1.0)
         solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, float(preset.get("Solids", 500.0)), step=10.0)
+        st.caption("Model dilatih pada dataset publik dengan nilai Solids yang jauh lebih besar daripada TDS air minum umumnya. Untuk nilai di luar skala itu, prediksi model kurang andal; aturan FC–CF tetap berlaku.")
         chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, float(preset.get("Chloramines", 7.0)), step=0.1)
 
     with c2:
@@ -97,9 +62,9 @@ with tab1:
 
     with c3:
         turbidity = st.number_input("Turbidity (NTU)", 0.0, 20.0, float(preset.get("Turbidity", 3.5)), step=0.1)
-        fe_mg_l = st.number_input("Besi / Fe (mg/L) [Kendari]", 0.0, 10.0, float(preset.get("fe_mg_l", 0.3)), step=0.05)
-        coliform_mpn = st.number_input("Total Coliform (/100 mL) [Kendari]", 0.0, 500.0, float(preset.get("coliform_mpn", 0.0)), step=1.0)
-        ecoli_mpn = st.number_input("E. coli (/100 mL) [Kendari]", 0.0, 100.0, float(preset.get("ecoli_mpn", 0.0)), step=0.1)
+        fe_mg_l = st.number_input("Besi / Fe (mg/L)", 0.0, 10.0, float(preset.get("fe_mg_l", 0.3)), step=0.05)
+        coliform_mpn = st.number_input("Total Coliform (/100 mL)", 0.0, 500.0, float(preset.get("coliform_mpn", 0.0)), step=1.0)
+        ecoli_mpn = st.number_input("E. coli (/100 mL)", 0.0, 100.0, float(preset.get("ecoli_mpn", 0.0)), step=0.1)
 
     model_utama = st.radio("Model ML yang dihubungkan ke FC–CF", ["LightGBM", "Ridge Classifier"], horizontal=True)
 
@@ -172,7 +137,7 @@ with tab3:
     st.subheader("Etika, Privasi Data, Risiko & SDGs")
     st.markdown(
         "- **Privasi (UU PDP):** Tidak memuat data pribadi atau data medis warga.\n"
-        "- **Sumber Data:** Dataset latih publik `water_potability.csv`; data 5 sumur Wowawanggu (Kendari) merujuk pada publikasi Izzah (2018) sebagai data sekunder.\n"
+        "- **Sumber Data:** Dataset latih publik `water_potability.csv`; data lapangan sekunder dari lima sumur bor Wowawanggu, Kendari, dirujuk pada Izzah (2018) untuk studi kasus di paper.\n"
         "- **Risiko Salah Prediksi:** Hasil sistem bersifat pendukung keputusan awal dan tidak menggantikan uji laboratorium resmi.\n"
         "- **SDGs:** Mendukung **SDG 6 (Air Bersih dan Sanitasi Layak)**."
     )
