@@ -71,10 +71,9 @@ Ridge Classifier belum berfungsi dan kinerja LightGBM tergolong sedang.
 Nilai CF belum divalidasi pakar, dan mesin aturan belum mengeluarkan label akhir layak atau tidak layak secara eksplisit.
 Permenkes 492/2010 telah diganti oleh Permenkes 2/2023, sehingga ambang pada aturan perlu diperbarui.
 Pernyataan Penggunaan AI
-> Lengkapi bagian ini sesuai yang benar-benar Anda lakukan. Panduan mewajibkan tiga hal: alat, bagian yang dibantu, dan cara memeriksa hasilnya.
 Alat yang dipakai: Claude (Anthropic), Gemini dan ChatGPT untuk memperbaiki kode.
 Bagian yang dibantu: penelusuran literatur, pencarian jurnal rujukan, pembuatan diagram arsitektur.
 Cara memeriksa hasil:
 Menjalankan sendiri `train_model.py` dan mencocokkan angka paper dengan `artifacts/metrics.json`.
 Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
-[Membaca dan memahami kode `fc_cf_engine.py` dan `train_model.py` sehingga dapat menjelaskannya.
+Membaca dan memahami kode `fc_cf_engine.py` dan `train_model.py` sehingga dapat menjelaskannya.
