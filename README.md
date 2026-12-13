@@ -104,6 +104,6 @@ Pernyataan Penggunaan AI
 Alat yang dipakai: Claude (Anthropic), Gemini dan ChatGPT untuk mendapatkan serta memperbaiki kode yang salah.
 Bagian yang dibantu:
 Cara memeriksa hasil:
-[ ] Menjalankan sendiri train_model.py dan mencocokkan angka paper dengan artifacts/metrics.json.
-[ ] Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
-[ ] Membaca dan memahami kode fc_cf_engine.py dan train_model.py sehingga dapat menjelaskan serta mengubahnya.
+Menjalankan sendiri train_model.py dan mencocokkan angka paper dengan artifacts/metrics.json.
+Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
+Membaca dan memahami kode fc_cf_engine.py dan train_model.py sehingga dapat menjelaskan serta mengubahnya.
