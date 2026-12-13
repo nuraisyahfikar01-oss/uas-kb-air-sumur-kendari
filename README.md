@@ -27,7 +27,7 @@ python -m streamlit run app.py # membuka aplikasi di browser
 `train_model.py` membaca `Data/water_potability.csv`. Pastikan berkas itu ada dan penulisan nama foldernya sama persis (di Linux huruf besar dan kecil dibedakan).
 Sumber Data
 Data	Peran	Sumber
-Dataset Water Potability (9 fitur, label potability)	Melatih dan menguji model	Kaggle, "Water Quality" oleh A. Kadiwal. Lisensi: [isi setelah dicek di halaman dataset]
+Dataset Water Potability (9 fitur, label potability) dari Hugging Face (kheejay88/water_potability). Lisensi: MIT
 Lima sumur bor Kelurahan Wowawanggu, Kendari	Studi kasus (data sekunder, bukan pengukuran sendiri)	Izzah, A. (2018). Pemetaan air sumur bor berdasarkan standar kualitas air minum pada masyarakat Kelurahan Wowawanggu Kecamatan Kadia Kota Kendari. Jurnal Penelitian Pendidikan Geografi, 4(2), 61–76.
 Catatan penting tentang data Kendari:
 Izzah (2018) hanya mengukur pH, kesadahan, TDS, kekeruhan, besi, seng, E. coli, dan koliform. Lima fitur model lainnya (chloramines, sulfate, conductivity, organic carbon, trihalomethanes) tidak diukur dan diisi nilai tetap yang sama untuk semua sumur.
@@ -72,10 +72,9 @@ Nilai CF belum divalidasi pakar, dan mesin aturan belum mengeluarkan label akhir
 Permenkes 492/2010 telah diganti oleh Permenkes 2/2023, sehingga ambang pada aturan perlu diperbarui.
 Pernyataan Penggunaan AI
 > Lengkapi bagian ini sesuai yang benar-benar Anda lakukan. Panduan mewajibkan tiga hal: alat, bagian yang dibantu, dan cara memeriksa hasilnya.
-Alat yang dipakai: Claude (Anthropic) [tambahkan alat lain yang benar-benar dipakai].
-Bagian yang dibantu: [pilih yang sesuai, misalnya] penelusuran literatur, penyusunan draft paper pada template JTIIK, pembuatan diagram arsitektur, penulisan README.
-Cara memeriksa hasil: [centang yang benar-benar dikerjakan]
-[ ] Menjalankan sendiri `train_model.py` dan mencocokkan angka paper dengan `artifacts/metrics.json`.
-[ ] Menjalankan aplikasi pada lima sumur Kendari dan mencocokkan prediksi serta aturan yang menyala.
-[ ] Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
-[ ] Membaca dan memahami kode `fc_cf_engine.py` dan `train_model.py` sehingga dapat menjelaskan serta mengubahnya.
+Alat yang dipakai: Claude (Anthropic), Gemini dan ChatGPT untuk memperbaiki kode.
+Bagian yang dibantu: penelusuran literatur, pencarian jurnal rujukan, pembuatan diagram arsitektur.
+Cara memeriksa hasil:
+Menjalankan sendiri `train_model.py` dan mencocokkan angka paper dengan `artifacts/metrics.json`.
+Membuka setiap rujukan dan memastikan artikelnya ada dan isinya sesuai.
+[Membaca dan memahami kode `fc_cf_engine.py` dan `train_model.py` sehingga dapat menjelaskannya.
