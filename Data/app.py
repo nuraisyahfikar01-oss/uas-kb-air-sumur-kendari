@@ -9,6 +9,125 @@ st.set_page_config(
     layout="wide",
 )
 
+# Preset data anonim (tanpa RT/RW & koordinat) merujuk studi kasus 5 sumur Wowawanggu (Izzah, 2018)
+# Nilai parameter di luar pengukuran lapangan diisi nilai bawaan standar agar ML & FC-CF tetap berjalan
+PRESETS = {
+    "Input Manual": {
+        "ph": 7.0,
+        "Hardness": 150.0,
+        "Solids": 500.0,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 0.3,
+        "coliform_mpn": 0.0,
+        "ecoli_mpn": 0.0,
+    },
+    "Wowawanggu - Sumur 1": {
+        "ph": 7.0,
+        "Hardness": 120.0,
+        "Solids": 8.5,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 1.306,
+        "coliform_mpn": 55.33,
+        "ecoli_mpn": 0.79,
+    },
+    "Wowawanggu - Sumur 2": {
+        "ph": 7.0,
+        "Hardness": 120.0,
+        "Solids": 8.5,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 1.746,
+        "coliform_mpn": 65.35,
+        "ecoli_mpn": 1.37,
+    },
+    "Wowawanggu - Sumur 3": {
+        "ph": 7.0,
+        "Hardness": 120.0,
+        "Solids": 8.5,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 1.371,
+        "coliform_mpn": 49.69,
+        "ecoli_mpn": 1.09,
+    },
+    "Wowawanggu - Sumur 4": {
+        "ph": 6.0,
+        "Hardness": 120.0,
+        "Solids": 8.5,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 1.482,
+        "coliform_mpn": 42.33,
+        "ecoli_mpn": 0.98,
+    },
+    "Wowawanggu - Sumur 5": {
+        "ph": 7.0,
+        "Hardness": 120.0,
+        "Solids": 8.5,
+        "Chloramines": 7.0,
+        "Sulfate": 250.0,
+        "Conductivity": 400.0,
+        "Organic_carbon": 14.0,
+        "Trihalomethanes": 60.0,
+        "Turbidity": 3.5,
+        "fe_mg_l": 1.816,
+        "coliform_mpn": 96.42,
+        "ecoli_mpn": 1.28,
+    },
+}
+
+FIELD_KEYS = [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity",
+    "fe_mg_l",
+    "coliform_mpn",
+    "ecoli_mpn",
+]
+
+
+def _init_inputs(preset_name: str = "Input Manual"):
+    data = PRESETS[preset_name]
+    for k in FIELD_KEYS:
+        st.session_state[f"inp_{k}"] = float(data[k])
+
+
+def _on_preset_change():
+    _init_inputs(st.session_state["preset_selector"])
+
+
+if "inp_ph" not in st.session_state:
+    _init_inputs("Input Manual")
+
+
 @st.cache_resource
 def load_artifacts():
     lgbm = joblib.load("artifacts/lgbm_model.joblib")
@@ -33,8 +152,13 @@ except FileNotFoundError:
 tab1, tab2, tab3 = st.tabs(["Simulasi & Rekomendasi", "Evaluasi Model ML", "Etika & Data"])
 
 with tab1:
-    st.sidebar.header("Pengaturan CF")
-    preset = {}
+    st.sidebar.header("Preset & Pengaturan CF")
+    st.sidebar.selectbox(
+        "Pilih Skenario / Sumur Kendari",
+        options=list(PRESETS.keys()),
+        key="preset_selector",
+        on_change=_on_preset_change,
+    )
 
     cf_overrides = {}
     for r in default_rules():
@@ -48,23 +172,26 @@ with tab1:
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        ph = st.number_input("pH", 0.0, 14.0, float(preset.get("ph", 7.0)), step=0.1)
-        hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, float(preset.get("Hardness", 150.0)), step=1.0)
-        solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, float(preset.get("Solids", 500.0)), step=10.0)
-        st.caption("Model dilatih pada dataset publik dengan nilai Solids yang jauh lebih besar daripada TDS air minum umumnya. Untuk nilai di luar skala itu, prediksi model kurang andal; aturan FC–CF tetap berlaku.")
-        chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, float(preset.get("Chloramines", 7.0)), step=0.1)
+        ph = st.number_input("pH", 0.0, 14.0, step=0.1, key="inp_ph")
+        hardness = st.number_input("Hardness (mg/L)", 0.0, 600.0, step=1.0, key="inp_Hardness")
+        solids = st.number_input("Solids / TDS (mg/L)", 0.0, 70000.0, step=10.0, key="inp_Solids")
+        st.caption(
+            "Model dilatih pada dataset publik dengan nilai Solids yang jauh lebih besar daripada TDS air minum umumnya. "
+            "Untuk nilai di luar skala itu, prediksi model kurang andal; aturan FC–CF tetap berlaku."
+        )
+        chloramines = st.number_input("Chloramines (mg/L)", 0.0, 20.0, step=0.1, key="inp_Chloramines")
 
     with c2:
-        sulfate = st.number_input("Sulfate (mg/L)", 0.0, 600.0, float(preset.get("Sulfate", 250.0)), step=1.0)
-        conductivity = st.number_input("Conductivity (µS/cm)", 0.0, 1000.0, float(preset.get("Conductivity", 400.0)), step=5.0)
-        organic_carbon = st.number_input("Organic Carbon (ppm)", 0.0, 40.0, float(preset.get("Organic_carbon", 14.0)), step=0.5)
-        trihalomethanes = st.number_input("Trihalomethanes (µg/L)", 0.0, 150.0, float(preset.get("Trihalomethanes", 60.0)), step=1.0)
+        sulfate = st.number_input("Sulfate (mg/L)", 0.0, 600.0, step=1.0, key="inp_Sulfate")
+        conductivity = st.number_input("Conductivity (µS/cm)", 0.0, 1000.0, step=5.0, key="inp_Conductivity")
+        organic_carbon = st.number_input("Organic Carbon (ppm)", 0.0, 40.0, step=0.5, key="inp_Organic_carbon")
+        trihalomethanes = st.number_input("Trihalomethanes (µg/L)", 0.0, 150.0, step=1.0, key="inp_Trihalomethanes")
 
     with c3:
-        turbidity = st.number_input("Turbidity (NTU)", 0.0, 20.0, float(preset.get("Turbidity", 3.5)), step=0.1)
-        fe_mg_l = st.number_input("Besi / Fe (mg/L)", 0.0, 10.0, float(preset.get("fe_mg_l", 0.3)), step=0.05)
-        coliform_mpn = st.number_input("Total Coliform (/100 mL)", 0.0, 500.0, float(preset.get("coliform_mpn", 0.0)), step=1.0)
-        ecoli_mpn = st.number_input("E. coli (/100 mL)", 0.0, 100.0, float(preset.get("ecoli_mpn", 0.0)), step=0.1)
+        turbidity = st.number_input("Turbidity (NTU)", 0.0, 20.0, step=0.1, key="inp_Turbidity")
+        fe_mg_l = st.number_input("Besi / Fe (mg/L)", 0.0, 10.0, step=0.05, key="inp_fe_mg_l")
+        coliform_mpn = st.number_input("Total Coliform (/100 mL)", 0.0, 500.0, step=1.0, key="inp_coliform_mpn")
+        ecoli_mpn = st.number_input("E. coli (/100 mL)", 0.0, 100.0, step=0.1, key="inp_ecoli_mpn")
 
     model_utama = st.radio("Model ML yang dihubungkan ke FC–CF", ["LightGBM", "Ridge Classifier"], horizontal=True)
 
